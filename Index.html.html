@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor & Agency Registration | Veno Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#123D9A;--head:#123D9A;--bg:#fff;--card:#fff;--text:#101A33;--muted:#58627A;--line:#D5DDF0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:#fff;color:var(--text);padding:22px 20px 88px}
+.wrap{max-width:780px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.logo img{height:40px;background:#fff;border-radius:8px;padding:3px}
+nav a{color:var(--blue);font-weight:600}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:44px 0 12px;font-weight:800;color:var(--blue)}
+header p{max-width:52ch;color:var(--muted)}
+main{padding:0 14px 40px}
+form{background:var(--card);margin-top:-64px;border-radius:18px;padding:clamp(18px,5vw,36px);border:1px solid var(--line)}
+fieldset{border:0;padding:0;margin-bottom:30px;min-width:0}
+legend{font-weight:800;font-size:1.15rem;color:var(--head);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:.92rem}
+input,select,textarea{width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;padding:9px 15px;border:1px solid var(--line);border-radius:99px;cursor:pointer}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6E93F5;outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:18px}
+.consent input{width:auto;margin-top:4px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:800 1rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+#msg{margin-top:12px;font-weight:600;min-height:1.5em}
+footer{text-align:center;color:var(--muted);padding:0 16px 28px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><img src="https://www.venomedia.in/veno-media-logo.png" alt="" onerror="this.remove()">Veno Media</div>
+      <a href="https://www.venomedia.in">Visit website</a>
+    </nav>
+    <h1>Connect with Veno Media</h1>
+    <p>Share your company details and services. Our team will contact you when a matching requirement comes up.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<form id="f">
+  <fieldset>
+    <legend>Company details</legend>
+    <div class="grid">
+      <label>You are a *<select name="type" required><option value="">Select</option><option>Vendor</option><option>Agency</option><option>Freelancer</option></select></label>
+      <label>Company / agency name *<input name="company" required></label>
+      <label>Contact person *<input name="person" required autocomplete="name"></label>
+      <label>Mobile / WhatsApp *<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" title="10 to 15 digits"></label>
+      <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+      <label>City & state *<input name="city" required></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Services you provide *</legend>
+    <div class="chips" id="chips"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Work profile</legend>
+    <div class="grid">
+      <label>Experience<select name="experience"><option value="">Select</option><option>Less than 1 year</option><option>1–3 years</option><option>3–7 years</option><option>7+ years</option></select></label>
+      <label>Team size<select name="team"><option value="">Select</option><option>1–5</option><option>6–20</option><option>21–50</option><option>50+</option></select></label>
+      <label>Cities / states you cover<input name="areas" placeholder="e.g. Punjab, Delhi NCR"></label>
+      <label>GST number (optional)<input name="gst" maxlength="15"></label>
+      <label>Website / portfolio / Drive link<input name="link" type="url" placeholder="https://"></label>
+    </div>
+    <label style="margin-top:14px">Past clients, rates and other details<textarea name="details" rows="4" maxlength="800"></textarea></label>
+  </fieldset>
+
+  <label class="consent"><input type="checkbox" required>I confirm these details are correct and Veno Media may contact me.</label>
+  <button id="btn">Send registration</button>
+  <p id="msg" role="status"></p>
+</form>
+</main>
+<footer>© 2026 Veno Media · salman@venomedia.in · +91 77107 32101</footer>
+
+<script>
+/* SETTINGS
+   ENDPOINT khali hai to form WhatsApp par details bhejta hai.
+   Google Sheet mein save karne ke liye: Sheet > Extensions > Apps Script mein ye code paste karein,
+   Deploy > Web app (Execute as: Me, Access: Anyone), aur URL ENDPOINT mein daalein.
+
+   function doPost(e){
+     const k=['date','type','company','person','phone','email','city','services','experience','team','areas','gst','link','details'];
+     SpreadsheetApp.getActiveSheet().appendRow(k.map(x=>{
+       const v=e.parameter[x]||''; return /^[=+\-@]/.test(v) ? "'"+v : v;
+     }));
+     return ContentService.createTextOutput('ok');
+   }
+*/
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx9OPIRVuQqUa_gJSUL-Iwz0YlKxAeNc-LVh8hoi8IgJED9jzS2DB5ij9cNJ1h_pa10oQ/exec";
+const WHATSAPP = "917710732101";
+
+const services = ["Manpower / Promoters","Branding","Printing & Signage","BTL Activation","Event Management","Outdoor / Hoardings","Exhibition Stall & Fabrication","Merchandise & Gifting","Influencer Marketing","Social Media","Meta / Google Ads","Photo & Video Production","Website Development","Other"];
+document.getElementById('chips').innerHTML = services.map(s =>
+  `<label><input type="checkbox" name="services" value="${s}"><span>${s}</span></label>`).join('');
+
+const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(f), picked = fd.getAll('services');
+  if (!picked.length) { msg.textContent = 'Select at least one service.'; return; }
+  const data = Object.fromEntries(fd);
+  data.services = picked.join(', ');
+  data.date = new Date().toLocaleString('en-IN');
+
+  if (!ENDPOINT) {
+    const text = Object.entries(data).filter(([,v]) => v).map(([k,v]) => k + ': ' + v).join('\n');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('New vendor registration\n' + text), '_blank');
+    msg.textContent = 'WhatsApp is opening. Press send there to finish.';
+    return;
+  }
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data) });
+    if (!res.ok) throw new Error();
+    f.reset(); msg.textContent = 'Registration sent. Thank you!';
+  } catch {
+    msg.textContent = 'Could not send. Check your internet and try again.';
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
